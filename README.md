@@ -10,7 +10,7 @@ Source for Patricio Cabrera's professional website, hosted with GitHub Pages.
 - `/notas/` — blog: travel, experiences and learnings (Spanish); one folder per post with its images
 - `/operations/` — IT Operations & DevOps résumé (English)
 
-The study manuals at `/manual-ia/` and `/manual-gcp/` are published from their own repositories as project pages under this domain.
+The study manual at `/manual-ia/` is published from its own repository as a project page under this domain. `/manual-gcp/` is still published the same way but no longer linked from the site (paused).
 
 ## Design
 

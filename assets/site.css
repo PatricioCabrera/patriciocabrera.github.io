@@ -16,7 +16,124 @@
   --sun-ink: #9a6d1c;
   --sun-soft: rgb(227 181 91 / 16%);
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sky: none;
+  --page: #f3f2ec;
+  --beam: linear-gradient(90deg, transparent, rgb(227 181 91 / 14%) 30%, rgb(227 181 91 / 24%) 50%, rgb(227 181 91 / 14%) 70%, transparent);
+  --beam-blur: 0px;
+  --beam-blend: normal;
+  --rays: none;
+  --rays-opacity: 0;
+  --grain: 0.05;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Modo noche: el mismo punto azul, visto desde el espacio */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d1320;
+    --paper: #0d1320;
+    --paper-2: #141b2a;
+    --ink: #e7e9ee;
+    --ink-2: #c4cad4;
+    --muted: #8d98a7;
+    --line: #253043;
+    --blue: #7fa9d1;
+    --blue-ink: #9ec2e4;
+    --blue-soft: rgb(127 169 209 / 16%);
+    --sun: #e3b55b;
+    --sun-ink: #ecc47c;
+    --sun-soft: rgb(227 181 91 / 14%);
+    --sky:
+      radial-gradient(1px 1px at 14% 22%, rgb(255 255 255 / 75%), transparent 60%),
+      radial-gradient(1px 1px at 31% 64%, rgb(255 255 255 / 55%), transparent 60%),
+      radial-gradient(1.5px 1.5px at 47% 12%, rgb(210 225 255 / 80%), transparent 60%),
+      radial-gradient(1px 1px at 58% 78%, rgb(255 255 255 / 45%), transparent 60%),
+      radial-gradient(1px 1px at 72% 34%, rgb(255 240 220 / 60%), transparent 60%),
+      radial-gradient(1.5px 1.5px at 88% 70%, rgb(255 255 255 / 70%), transparent 60%),
+      radial-gradient(1px 1px at 93% 16%, rgb(255 255 255 / 50%), transparent 60%),
+      radial-gradient(1px 1px at 8% 82%, rgb(210 225 255 / 55%), transparent 60%),
+      radial-gradient(0.8px 0.8px at 40px 60px, rgb(255 255 255 / 35%), transparent 70%) 0 0 / 190px 170px,
+      radial-gradient(0.8px 0.8px at 120px 20px, rgb(255 255 255 / 25%), transparent 70%) 0 0 / 230px 210px,
+      radial-gradient(0.6px 0.6px at 70px 130px, rgb(200 215 255 / 30%), transparent 70%) 0 0 / 150px 260px,
+      radial-gradient(120% 80% at 85% 0%, rgb(40 58 96 / 35%), transparent 60%);
+    --beam: linear-gradient(90deg,
+      transparent 0%,
+      rgb(240 170 90 / 5%) 16%,
+      rgb(250 196 120 / 12%) 32%,
+      rgb(255 220 160 / 20%) 44%,
+      rgb(255 236 200 / 27%) 50%,
+      rgb(255 220 160 / 20%) 56%,
+      rgb(250 196 120 / 12%) 68%,
+      rgb(240 170 90 / 5%) 84%,
+      transparent 100%);
+    --beam-blur: 10px;
+    --beam-blend: screen;
+    --rays: linear-gradient(90deg,
+      transparent 0 14%,
+      rgb(150 180 255 / 9%) 17%, transparent 21%,
+      transparent 33%,
+      rgb(255 255 255 / 6%) 35%, transparent 37%,
+      transparent 63%,
+      rgb(255 170 140 / 9%) 66%, transparent 70%,
+      transparent 80%,
+      rgb(255 214 150 / 7%) 83%, transparent 86%);
+    --rays-opacity: 1;
+    --grain: 0.09;
+  }
+}
+
+:root[data-theme="dark"],
+.space {
+  color-scheme: dark;
+  --paper: #0d1320;
+  --paper-2: #141b2a;
+  --ink: #e7e9ee;
+  --ink-2: #c4cad4;
+  --muted: #8d98a7;
+  --line: #253043;
+  --blue: #7fa9d1;
+  --blue-ink: #9ec2e4;
+  --blue-soft: rgb(127 169 209 / 16%);
+  --sun: #e3b55b;
+  --sun-ink: #ecc47c;
+  --sun-soft: rgb(227 181 91 / 14%);
+  --sky:
+    radial-gradient(1px 1px at 14% 22%, rgb(255 255 255 / 75%), transparent 60%),
+    radial-gradient(1px 1px at 31% 64%, rgb(255 255 255 / 55%), transparent 60%),
+    radial-gradient(1.5px 1.5px at 47% 12%, rgb(210 225 255 / 80%), transparent 60%),
+    radial-gradient(1px 1px at 58% 78%, rgb(255 255 255 / 45%), transparent 60%),
+    radial-gradient(1px 1px at 72% 34%, rgb(255 240 220 / 60%), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 70%, rgb(255 255 255 / 70%), transparent 60%),
+    radial-gradient(1px 1px at 93% 16%, rgb(255 255 255 / 50%), transparent 60%),
+    radial-gradient(1px 1px at 8% 82%, rgb(210 225 255 / 55%), transparent 60%),
+    radial-gradient(0.8px 0.8px at 40px 60px, rgb(255 255 255 / 35%), transparent 70%) 0 0 / 190px 170px,
+    radial-gradient(0.8px 0.8px at 120px 20px, rgb(255 255 255 / 25%), transparent 70%) 0 0 / 230px 210px,
+    radial-gradient(0.6px 0.6px at 70px 130px, rgb(200 215 255 / 30%), transparent 70%) 0 0 / 150px 260px,
+    radial-gradient(120% 80% at 85% 0%, rgb(40 58 96 / 35%), transparent 60%);
+  --beam: linear-gradient(90deg,
+    transparent 0%,
+    rgb(240 170 90 / 5%) 16%,
+    rgb(250 196 120 / 12%) 32%,
+    rgb(255 220 160 / 20%) 44%,
+    rgb(255 236 200 / 27%) 50%,
+    rgb(255 220 160 / 20%) 56%,
+    rgb(250 196 120 / 12%) 68%,
+    rgb(240 170 90 / 5%) 84%,
+    transparent 100%);
+  --beam-blur: 10px;
+  --beam-blend: screen;
+  --rays: linear-gradient(90deg,
+    transparent 0 14%,
+    rgb(150 180 255 / 9%) 17%, transparent 21%,
+    transparent 33%,
+    rgb(255 255 255 / 6%) 35%, transparent 37%,
+    transparent 63%,
+    rgb(255 170 140 / 9%) 66%, transparent 70%,
+    transparent 80%,
+    rgb(255 214 150 / 7%) 83%, transparent 86%);
+  --rays-opacity: 1;
+  --grain: 0.09;
 }
 
 * { box-sizing: border-box; }
@@ -72,18 +189,60 @@ a { color: inherit; }
 .site-nav a { color: var(--muted); font-size: 0.9rem; text-decoration: none; }
 .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] { color: var(--ink); }
 
-/* El rayo de luz y el punto azul */
-.beam { position: relative; overflow: hidden; }
+/* El rayo de luz y el punto azul
+   Capas: cielo (estrellas) · haz principal · reflejos prismáticos · grano.
+   El modo noche solo cambia variables; la estructura es la misma. */
+.beam { position: relative; overflow: hidden; isolation: isolate; background: var(--sky); }
 
-.beam::before {
+.beam::before,
+.beam::after {
   position: absolute;
   top: -60%;
   right: -8%;
   z-index: 0;
   width: min(520px, 60vw);
   height: 240%;
-  background: linear-gradient(90deg, transparent, rgb(227 181 91 / 14%) 30%, rgb(227 181 91 / 24%) 50%, rgb(227 181 91 / 14%) 70%, transparent);
   transform: rotate(24deg);
+  transform-origin: 50% 40%;
+  content: "";
+  pointer-events: none;
+}
+
+/* Haz principal: núcleo más claro, bordes que se disuelven */
+.beam::before {
+  background: var(--beam);
+  filter: blur(var(--beam-blur));
+  mix-blend-mode: var(--beam-blend);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 34%, #000 62%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 34%, #000 62%, transparent 96%);
+}
+
+/* Reflejos: las franjas de color que deja la luz en la óptica de la cámara */
+.beam::after {
+  right: calc(-8% - 40px);
+  width: min(620px, 72vw);
+  background: var(--rays);
+  opacity: var(--rays-opacity);
+  filter: blur(3px);
+  mix-blend-mode: var(--beam-blend);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 10%, #000 40%, #000 58%, transparent 90%);
+  mask-image: linear-gradient(to bottom, transparent 10%, #000 40%, #000 58%, transparent 90%);
+  animation: shimmer 14s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  from { opacity: calc(var(--rays-opacity) * 0.7); transform: rotate(24deg) translateX(-6px); }
+  to { opacity: var(--rays-opacity); transform: rotate(24deg) translateX(6px); }
+}
+
+/* Grano fino sobre todo el sitio: evita el banding de los degradés */
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain);
+  mix-blend-mode: overlay;
   content: "";
   pointer-events: none;
 }
@@ -91,14 +250,297 @@ a { color: inherit; }
 .beam > * { position: relative; z-index: 1; }
 .hero { position: relative; }
 
-.pale-dot {
+/* Portada: un solo haz de luz, fijo en la pantalla.
+   Arranca detrás del encabezado y sigue en el mismo lugar cuando bajás hasta la Tierra. */
+.home { --beam-x: 68vw; }
+.home .beam { background: none; }
+.home .beam::before, .home .beam::after { display: none; }
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  opacity: var(--scene-o, 1);
+  pointer-events: none;
+}
+
+.scene-sky {
   position: absolute;
-  z-index: 1;
-  width: 6px;
-  height: 6px;
+  inset: -20%;
+  background: var(--sky);
+  transform: scale(var(--sky-s, 1));
+}
+
+/* Geometría compartida: el haz cruza el punto (--beam-x, mitad de la pantalla) */
+.light-beam {
+  position: absolute;
+  top: 50%;
+  left: var(--beam-x, 50vw);
+  width: min(520px, 58vw);
+  height: 240vh;
+  opacity: var(--beam-o, 1);
+  transform: translate(-50%, -50%) rotate(18deg);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 2%, #000 30%, #000 70%, transparent 98%);
+  mask-image: linear-gradient(to bottom, transparent 2%, #000 30%, #000 70%, transparent 98%);
+  pointer-events: none;
+}
+
+.light-beam::before,
+.light-beam::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+/* Núcleo: respira despacio, y un brillo baja a lo largo del haz */
+.light-beam::before {
+  background:
+    linear-gradient(to bottom, transparent 42%, rgb(255 236 200 / 9%) 50%, transparent 58%) 0 0 / 100% 300%,
+    var(--beam);
+  filter: blur(var(--beam-blur));
+  mix-blend-mode: var(--beam-blend);
+  animation: beam-breathe 11s ease-in-out infinite alternate, beam-glint 16s linear infinite;
+}
+
+/* Reflejos prismáticos: se mecen apenas */
+.light-beam::after {
+  inset: 0 -12%;
+  background: var(--rays);
+  opacity: var(--rays-opacity);
+  filter: blur(3px);
+  mix-blend-mode: var(--beam-blend);
+  animation: beam-sway 17s ease-in-out infinite alternate;
+}
+
+@keyframes beam-breathe {
+  from { opacity: 0.82; transform: translateX(-5px); }
+  to { opacity: 1; transform: translateX(5px); }
+}
+
+@keyframes beam-glint {
+  from { background-position: 0 100%, 0 0; }
+  to { background-position: 0 -200%, 0 0; }
+}
+
+@keyframes beam-sway {
+  from { transform: translateX(-9px) scaleX(0.98); }
+  to { transform: translateX(9px) scaleX(1.02); }
+}
+
+/* En modo noche la escena del viaje es transparente: se ve el mismo cielo y el mismo haz */
+@media (prefers-color-scheme: dark) {
+  .home .voyage.space { background: transparent; }
+  .home .voyage-sky, .home .voyage-beam, .home .voyage::before { display: none; }
+}
+
+/* Viaje: del punto de la Voyager a la Tierra
+   Una escena fija (sticky) que se recorre con el scroll. El JS de la portada
+   solo escribe variables; todo el dibujo está acá. */
+.space { background: var(--paper); color: var(--ink); }
+
+.voyage { position: relative; height: 320vh; }
+
+/* Del papel al espacio: un fundido en vez de un corte */
+.voyage::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 40vh;
+  background: linear-gradient(var(--page), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.voyage-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.voyage-sky {
+  position: absolute;
+  inset: -20%;
+  background: var(--sky);
+  transform: scale(var(--sky-s, 1));
+  will-change: transform;
+}
+
+/* La Tierra: océano, continentes y nubes procedurales, polos, noche y atmósfera */
+.earth {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--beam-x, 50vw) + (50% - var(--beam-x, 50vw)) * var(--center, 0));
+  width: min(60vmin, 560px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) translateY(var(--ty, 0)) scale(var(--scale, 0.015));
+  will-change: transform;
+}
+
+.earth::before {
+  position: absolute;
+  inset: -7%;
   border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 0 5px var(--blue-soft);
+  background: radial-gradient(closest-side, transparent 86.5%, rgb(150 200 255 / 60%) 88%, rgb(110 165 240 / 22%) 91%, rgb(90 150 235 / 6%) 95%, transparent 100%);
+  content: "";
+}
+
+.earth.gl::before, .earth.gl .earth-surface { display: none; }
+
+.earth-gl {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+}
+
+.earth-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 27%, rgb(255 255 255 / 42%), transparent 30%),
+    radial-gradient(130% 130% at 78% 20%, transparent 33%, rgb(2 6 17 / 45%) 45%, rgb(2 6 17 / 86%) 57%, rgb(2 6 17 / 97%) 70%),
+    radial-gradient(circle, transparent 64%, rgb(0 10 30 / 50%) 100%),
+    radial-gradient(ellipse 60% 9% at 50% 0%, rgb(240 248 255 / 90%), transparent),
+    radial-gradient(ellipse 50% 7% at 50% 100%, rgb(240 248 255 / 85%), transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='512'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.022' numOctaves='6' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 5.5 0 0 -3'/%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E") 0 0 / 200% 100% repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='512'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0042 0.006' numOctaves='7' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0.4 0 0.07  0 0 0.28 0 0.22  0 0 0.12 0 0.07  9 0 0 0 -4.8'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0.97'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 200% 100% repeat-x,
+    radial-gradient(circle at 64% 34%, #8cc4f2, #3a7fc0 36%, #12396a 74%, #0a2547);
+  box-shadow:
+    inset -1.6vmin 1.6vmin 3vmin -1vmin rgb(190 225 255 / 55%),
+    0 0 6vmin rgb(110 170 240 / 18%);
+  animation: earth-spin 90s linear infinite;
+}
+
+@keyframes earth-spin {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, -400% 0, -200% 0, 0 0; }
+}
+
+.voyage-caption {
+  position: absolute;
+  top: calc(50% - 0.7em);
+  right: calc(100% - var(--beam-x, 50vw) + 24px);
+  max-width: 330px;
+  text-align: right;
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-style: italic;
+  line-height: 1.35;
+  opacity: var(--caption, 1);
+}
+
+.voyage-caption span { display: block; margin-top: 6px; color: var(--muted); font-family: var(--sans); font-size: 0.74rem; font-style: normal; }
+
+.voyage-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: var(--hint, 1);
+  transform: translateX(-50%);
+}
+
+.voyage-hint::after { display: block; width: 1px; height: 28px; margin: 10px auto 0; background: linear-gradient(var(--muted), transparent); content: ""; }
+
+.voyage-title {
+  position: absolute;
+  top: clamp(28px, 7vh, 72px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  text-align: center;
+  opacity: var(--title, 0);
+  transform: translateY(calc((1 - var(--title, 0)) * 16px));
+}
+
+/* El mundo desde 1999 */
+.world { position: relative; padding: 24px 0 96px; }
+.world-credit { margin: 56px auto 0; color: var(--muted); font-size: 0.76rem; text-align: center; }
+.world-credit a { color: inherit; }
+.world-intro { max-width: 620px; margin: 0 auto 64px; color: var(--muted); text-align: center; }
+
+.timeline-world { position: relative; margin: 0; padding: 0; list-style: none; }
+
+.timeline-world::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--line) 4%, var(--line) 92%, var(--blue));
+  content: "";
+}
+
+.ev {
+  --k: var(--blue);
+  position: relative;
+  width: 50%;
+  padding: 0 44px 40px 0;
+  text-align: right;
+}
+
+.ev:nth-child(even) { margin-left: 50%; padding: 0 0 40px 44px; text-align: left; }
+.ev + .ev { margin-top: -5.5rem; }
+
+.ev::before {
+  position: absolute;
+  top: 0.55em;
+  right: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--k);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 12px var(--k);
+  content: "";
+}
+
+.ev:nth-child(even)::before { right: auto; left: -4px; }
+
+.ev[data-k="espacio"] { --k: #7fa9d1; }
+.ev[data-k="ciencia"] { --k: #6cc4b4; }
+.ev[data-k="tecnologia"], .ev[data-k="ia"] { --k: #e3b55b; }
+.ev[data-k="mundo"] { --k: #d98c8c; }
+.ev[data-k="argentina"] { --k: #75aadb; }
+.ev[data-k="inicio"] { --k: #e7e9ee; }
+
+.ev time { display: block; color: var(--ink); font-family: var(--serif); font-size: 2rem; line-height: 1; }
+.ev-kind { display: inline-block; margin-top: 8px; color: var(--k); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.ev h3 { margin-top: 4px; font-size: 1.24rem; }
+.ev p { max-width: 420px; margin: 6px 0 0; color: var(--ink-2); font-size: 0.94rem; }
+.ev:nth-child(odd) p { margin-left: auto; }
+.ev-age { display: inline-block; margin-top: 10px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 0.74rem; }
+
+.ev-now { padding-bottom: 0; }
+.ev-now time { color: var(--blue-ink); }
+
+.js .ev { opacity: 0; transform: translateY(18px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2, .7, .2, 1); }
+.js .ev.in { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .home { --beam-x: 50vw; }
+  .voyage-caption { top: calc(50% + 24px); right: auto; left: 50%; max-width: 290px; text-align: center; transform: translateX(-50%); }
+  .timeline-world::before { left: 5px; }
+  .ev, .ev:nth-child(even) { width: auto; margin-left: 0; padding: 0 0 36px 32px; text-align: left; }
+  .ev + .ev { margin-top: 0; }
+  .ev::before, .ev:nth-child(even)::before { right: auto; left: 1px; }
+  .ev:nth-child(odd) p { margin-left: 0; }
 }
 
 /* Texto */
@@ -238,4 +680,6 @@ a.tile:hover, a.tile:focus-visible { border-color: var(--blue); transform: trans
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button, a.tile { transition: none; }
+  .beam::after, .earth-surface, .light-beam::before, .light-beam::after { animation: none; }
+  .ev { transition: none; }
 }
