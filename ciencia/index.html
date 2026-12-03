@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Plan de aprendizaje de ciencia 2026–2027 de Patricio Cabrera: astronomía, física, química, biología del comportamiento y la matemática detrás de la IA.">
+  <meta name="description" content="Lo que Patricio Cabrera quiere entender de la ciencia: astronomía, física, química, biología del comportamiento y la matemática detrás de la IA. Libros y videos, en orden y sin apuro.">
   <meta name="theme-color" content="#f3f2ec">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="es_AR">
   <meta property="og:url" content="https://patriciocabrera.com/ciencia/">
-  <meta property="og:title" content="Un año de ciencia — Patricio Cabrera">
-  <meta property="og:description" content="Libros, videos y cronograma para perderle el miedo a la notación científica y entender la matemática de la IA.">
+  <meta property="og:title" content="Ciencia — Patricio Cabrera">
+  <meta property="og:description" content="Libros y videos para perderle el miedo a la notación científica y entender la matemática de la IA. En orden y sin apuro.">
   <meta property="og:image" content="https://patriciocabrera.com/assets/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Un año de ciencia — Patricio Cabrera">
-  <meta name="twitter:description" content="Libros, videos y cronograma para perderle el miedo a la notación científica y entender la matemática de la IA.">
+  <meta name="twitter:title" content="Ciencia — Patricio Cabrera">
+  <meta name="twitter:description" content="Libros y videos para perderle el miedo a la notación científica y entender la matemática de la IA. En orden y sin apuro.">
   <meta name="twitter:image" content="https://patriciocabrera.com/assets/og-card.jpg">
   <link rel="canonical" href="https://patriciocabrera.com/ciencia/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <title>Un año de ciencia — Patricio Cabrera</title>
+  <title>Ciencia — Patricio Cabrera</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
@@ -28,25 +28,7 @@
     .hero { padding: clamp(60px, 10vh, 112px) 0 52px; }
     .hero .pale-dot { top: 26%; right: 20%; }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin-top: 40px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--paper-2);
-      overflow: hidden;
-    }
 
-    .stat { padding: 18px 22px; border-left: 1px solid var(--line); }
-    .stat:first-child { border-left: 0; }
-    .stat b { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 500; line-height: 1.1; }
-    .stat span { color: var(--muted); font-size: 0.84rem; }
-
-    .now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-
-    .bar { height: 6px; margin-top: 16px; border-radius: 999px; background: var(--line); overflow: hidden; }
-    .bar i { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
     .bar-note { margin: 8px 0 0; color: var(--muted); font-size: 0.84rem; }
 
     .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0 0 26px; color: var(--muted); font-size: 0.88rem; }
@@ -68,6 +50,9 @@
     .phase:first-child { border-top: 0; padding-top: 0; }
     .when { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; }
     .when small { display: block; color: var(--muted); font-family: var(--sans); font-size: 0.8rem; font-weight: 400; }
+    .lane .done { color: var(--muted); }
+    .lane .done a { color: var(--muted); }
+    .lane .done::after { content: " ✓"; color: var(--blue-ink); }
 
     .lane { padding-left: 14px; border-left: 2px solid var(--line); }
     .lane.read { border-color: var(--sun); }
@@ -77,6 +62,8 @@
     .lane a { text-decoration: none; border-bottom: 1px solid var(--line); }
     .lane a:hover, .lane a:focus-visible { border-color: currentColor; }
     .lane .note { color: var(--muted); font-size: 0.85rem; }
+
+    .stars { margin: 6px 0 0; color: var(--sun-ink); letter-spacing: 0.08em; }
 
     .tag-now {
       display: inline-block;
@@ -122,10 +109,7 @@
 
     @media (max-width: 860px) {
       .phase { grid-template-columns: 1fr; gap: 10px; }
-      .items, .now, .tips { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stat:nth-child(3) { border-left: 0; }
-      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .items, .tips { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -145,87 +129,60 @@
 
     <div class="hero">
       <span class="pale-dot" aria-hidden="true"></span>
-      <p class="eyebrow">Aprender en público · nov 2026 → nov 2027</p>
-      <h1>Un año de ciencia.</h1>
+      <p class="eyebrow">Ciencia · aprender en público</p>
+      <h1>Lo que quiero entender.</h1>
       <p class="lead">
-        Mi plan para <strong>perderle el miedo a la notación de los papers</strong>, entender las bases de la física, la química y la biología del comportamiento, y llegar a la <strong>matemática que hace funcionar a la IA</strong>. Todo después del trabajo, en dos carriles: lectura de noche y estudio con papel al lado.
+        Un recorrido para <strong>perderle el miedo a la notación de los papers</strong>, entender las bases de la física, la química y la biología del comportamiento, y llegar a la <strong>matemática que hace funcionar a la IA</strong>. Va después del trabajo, en dos carriles: lectura de noche y estudio con papel al lado. No es una carrera: tiene un orden, no fechas.
       </p>
       <blockquote class="epigraph" style="margin-top: 32px;">
         <p>No hay camino fácil de la tierra a las estrellas.</p>
         <cite>Séneca, <em>Hercules furens</em> · non est ad astra mollibus e terris via</cite>
       </blockquote>
-      <div class="stats" role="list">
-        <div class="stat" role="listitem"><b>9</b><span>libros principales</span></div>
-        <div class="stat" role="listitem"><b>3</b><span>series de video</span></div>
-        <div class="stat" role="listitem"><b>2</b><span>libros en la cola</span></div>
-        <div class="stat" role="listitem"><b>~30′</b><span>por sesión de estudio</span></div>
-      </div>
     </div>
   </div>
   </div>
 
   <div class="shell">
-    <section class="section" aria-labelledby="now-title">
-      <h2 id="now-title">Ahora</h2>
-      <p class="section-intro">Lo que tengo abierto esta semana.</p>
-      <div class="now">
-        <div class="card">
-          <p class="label">Leyendo</p>
-          <h3>Pale Blue Dot</h3>
-          <p class="by">Carl Sagan</p>
-          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="360" aria-valuenow="64" aria-label="Progreso de lectura"><i style="width: 18%"></i></div>
-          <p class="bar-note">Página 64 de 360</p>
-        </div>
-        <div class="card">
-          <p class="label">Leyendo entremedio</p>
-          <h3>The DevOps Handbook</h3>
-          <p class="by">Kim, Humble, Debois, Willis y Forsgren</p>
-          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" aria-label="Progreso de lectura"><i style="width: 45%"></i></div>
-          <p class="bar-note">Por la parte de tests automatizados en el pipeline</p>
-        </div>
-      </div>
-    </section>
-
     <section class="section" aria-labelledby="plan-title">
-      <h2 id="plan-title">El cronograma</h2>
-      <p class="section-intro">Dos carriles en paralelo. Si una semana no da, la siguiente retomo donde quedé, sin compensar.</p>
+      <h2 id="plan-title">El recorrido</h2>
+      <p class="section-intro">Dos carriles en paralelo, en este orden. Cada etapa dura lo que tenga que durar; si un mes no da, el siguiente retomo donde quedé.</p>
       <div class="legend">
-        <span><i class="dot read"></i>Lectura · narrativa, 8–11 páginas por día</span>
-        <span><i class="dot study"></i>Estudio · activo, 3–4 sesiones de 30 min por semana</span>
+        <span><i class="dot read"></i>Lectura · narrativa, un rato cada noche</span>
+        <span><i class="dot study"></i>Estudio · activo, con papel y lápiz</span>
       </div>
       <ol class="timeline">
         <li class="phase">
-          <div class="when">9 nov → 15 dic<small>2026</small></div>
+          <div class="when">Mirar hacia afuera<small>El cosmos y el oficio</small></div>
           <div class="lane read">
-            <p><a href="#pale-blue-dot">Pale Blue Dot</a><span class="tag-now">ahora</span></p>
-            <p><a href="#devops-handbook">The DevOps Handbook</a> <span class="note">(lo que queda)</span></p>
+            <p class="done"><a href="#pale-blue-dot">Pale Blue Dot</a></p>
+            <p><a href="#devops-handbook">The DevOps Handbook</a> <span class="note">(lo que queda)</span><span class="tag-now">leyendo</span></p>
           </div>
           <div class="lane study">
-            <p><a href="#linear-algebra">Essence of Linear Algebra</a> <span class="note">caps. 1–4</span></p>
+            <p><a href="#linear-algebra">Essence of Linear Algebra</a> <span class="note">caps. 1–4</span><span class="tag-now">estudiando</span></p>
           </div>
         </li>
         <li class="phase">
-          <div class="when">15 dic → feb<small>2026–2027</small></div>
+          <div class="when">Mirar hacia adentro<small>Por qué hacemos lo que hacemos</small></div>
           <div class="lane read">
-            <p><a href="#behave">Behave</a></p>
+            <p><a href="#behave">Behave</a><span class="tag-now">sigue</span></p>
           </div>
           <div class="lane study">
             <p><a href="#linear-algebra">Essence of Linear Algebra</a> <span class="note">caps. 5–16</span></p>
-            <p><a href="#calculus-made-easy">Calculus Made Easy</a> <span class="note">desde febrero</span></p>
+            <p><a href="#calculus-made-easy">Calculus Made Easy</a> <span class="note">después del álgebra</span></p>
           </div>
         </li>
         <li class="phase">
-          <div class="when">mar → abr<small>2027</small></div>
+          <div class="when">¿Elegimos?<small>Libre albedrío y cálculo</small></div>
           <div class="lane read">
             <p><a href="#determined">Determined</a></p>
           </div>
           <div class="lane study">
-            <p><a href="#calculus">Essence of Calculus</a> <span class="note">marzo</span></p>
-            <p><a href="#neural-networks">Neural Networks</a> <span class="note">abril</span></p>
+            <p><a href="#calculus">Essence of Calculus</a></p>
+            <p><a href="#neural-networks">Neural Networks</a></p>
           </div>
         </li>
         <li class="phase">
-          <div class="when">may<small>2027</small></div>
+          <div class="when">Las leyes<small>Física</small></div>
           <div class="lane read">
             <p><a href="#six-easy-pieces">Six Easy Pieces</a></p>
           </div>
@@ -234,9 +191,9 @@
           </div>
         </li>
         <li class="phase">
-          <div class="when">jun → ago<small>2027</small></div>
+          <div class="when">Moléculas y máquinas<small>Química e IA</small></div>
           <div class="lane read">
-            <p><a href="#napoleons-buttons">Napoleon's Buttons</a> <span class="note">junio</span></p>
+            <p><a href="#napoleons-buttons">Napoleon's Buttons</a></p>
             <p><a href="#the-information">The Information</a> <span class="note">si hay ritmo</span></p>
           </div>
           <div class="lane study">
@@ -244,7 +201,7 @@
           </div>
         </li>
         <li class="phase">
-          <div class="when">sep → nov<small>2027</small></div>
+          <div class="when">Pensar como físico<small>Física de verdad</small></div>
           <div class="lane read">
             <p><a href="#hamming">The Art of Doing Science and Engineering</a> <span class="note">opcional</span></p>
           </div>
@@ -255,17 +212,26 @@
       </ol>
     </section>
 
-    <section class="section" aria-labelledby="learn-title">
-      <h2 id="learn-title">Qué voy a aprender con cada uno</h2>
-      <p class="section-intro">En orden de aparición en el cronograma.</p>
+    <section class="section" aria-labelledby="done-title">
+      <h2 id="done-title">Qué me dejó</h2>
+      <p class="section-intro">Lo que ya terminé, contado después de cerrarlo.</p>
       <div class="items">
 
         <article class="card item" id="pale-blue-dot">
           <div class="chips"><span class="chip read">Lectura</span><span class="chip">Astronomía</span><span class="chip">Historia</span></div>
           <h3>Pale Blue Dot</h3>
           <p class="by">Carl Sagan · 1994</p>
-          <p class="learn">Nuestro lugar en el cosmos: las "grandes degradaciones" desde Copérnico, qué enseñaron las Voyager de cada planeta, cómo se deduce la química de una atmósfera a partir de su luz y por qué explorar el espacio importa. El hábito de conectar astronomía, química, biología e historia.</p>
+          <p class="stars" aria-label="5 de 5">★★★★★</p>
+          <p class="learn">Cambió una parte de mí. Aprendí astronomía básica, pero también química, física nuclear y los hechos científicos, religiosos y militares que dieron paso a la tecnología que tenemos hoy. Y todo nace de lo mismo: la pura curiosidad intelectual de querer entender el todo.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="learn-title">
+      <h2 id="learn-title">Qué voy a aprender con cada uno</h2>
+      <p class="section-intro">Lo que viene, en el orden del recorrido.</p>
+      <div class="items">
+
 
         <article class="card item" id="devops-handbook">
           <div class="chips"><span class="chip read">Lectura</span><span class="chip">Ingeniería</span></div>
@@ -354,7 +320,7 @@
 
     <section class="section backlog" aria-labelledby="backlog-title">
       <h2 id="backlog-title">En la cola</h2>
-      <p class="section-intro">Menor prioridad. Entran si el ritmo acompaña; si no, quedan para el año siguiente.</p>
+      <p class="section-intro">Menor prioridad. Entran si el ritmo acompaña; si no, esperan su turno.</p>
       <div class="items">
         <article class="card item" id="the-information">
           <div class="chips"><span class="chip read">Lectura</span><span class="chip">Información</span><span class="chip">Física</span></div>
@@ -373,7 +339,7 @@
 
     <section class="section" aria-labelledby="papers-title">
       <h2 id="papers-title">Cómo leer papers sin miedo</h2>
-      <p class="section-intro">Lo que me propongo practicar todo el año. La notación no es difícil: es poco familiar.</p>
+      <p class="section-intro">Lo que practico con cada lectura. La notación no es difícil: es poco familiar.</p>
       <div class="tips">
         <div class="card">
           <p class="label">La notación es un lenguaje</p>
@@ -410,7 +376,7 @@
     </div>
 
     <footer class="site-footer">
-      <span>Actualizado el 8 de noviembre de 2026 · <a href="/">patriciocabrera.com</a></span>
+      <span>Actualizado en diciembre de 2026 · <a href="/">patriciocabrera.com</a></span>
       <span><em>Un punto azul pálido, visto de cerca.</em></span>
     </footer>
   </div>
