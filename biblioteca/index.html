@@ -9,11 +9,11 @@
   <meta property="og:locale" content="es_AR">
   <meta property="og:url" content="https://patriciocabrera.com/biblioteca/">
   <meta property="og:title" content="Biblioteca — Patricio Cabrera">
-  <meta property="og:description" content="Veintidós libros terminados, por tema y con puntaje.">
+  <meta property="og:description" content="Los libros que terminé, por tema y con puntaje.">
   <meta property="og:image" content="https://patriciocabrera.com/assets/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Biblioteca — Patricio Cabrera">
-  <meta name="twitter:description" content="Veintidós libros terminados, por tema y con puntaje.">
+  <meta name="twitter:description" content="Los libros que terminé, por tema y con puntaje.">
   <meta name="twitter:image" content="https://patriciocabrera.com/assets/og-card.jpg">
   <link rel="canonical" href="https://patriciocabrera.com/biblioteca/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -26,7 +26,6 @@
     .hero { padding: clamp(60px, 10vh, 112px) 0 48px; }
     .hero .pale-dot { top: 30%; right: 18%; }
 
-    .reading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 
     .shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 56px; }
 
@@ -39,7 +38,7 @@
     .shelf .stars { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 
     @media (max-width: 860px) {
-      .shelves, .reading { grid-template-columns: 1fr; }
+      .shelves { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -59,7 +58,7 @@
 
       <div class="hero">
         <span class="pale-dot" aria-hidden="true"></span>
-        <p class="eyebrow">Biblioteca · 22 libros terminados</p>
+        <p class="eyebrow">Biblioteca</p>
         <h1>Lo que ya leí.</h1>
         <p class="lead">Leer y terminar, no coleccionar. Acá están los libros que llegué a cerrar, ordenados por tema, con el puntaje que les puse al terminarlos. La pila de pendientes es bastante más larga.</p>
         <blockquote class="epigraph" style="margin-top: 34px;">
@@ -71,34 +70,18 @@
   </div>
 
   <div class="shell">
-    <section class="section" aria-labelledby="now-title">
-      <h2 id="now-title">Leyendo ahora</h2>
-      <p class="section-intro">Forman parte de <a href="/ciencia/">mi año de ciencia</a>.</p>
-      <div class="reading">
-        <div class="card">
-          <p class="label">Astronomía</p>
-          <h3>Pale Blue Dot</h3>
-          <p class="by">Carl Sagan</p>
-        </div>
-        <div class="card">
-          <p class="label">Ingeniería</p>
-          <h3>The DevOps Handbook</h3>
-          <p class="by">Gene Kim, Jez Humble, Patrick Debois, John Willis y Nicole Forsgren</p>
-        </div>
-      </div>
-    </section>
-
     <section class="section" aria-labelledby="read-title">
       <h2 id="read-title">Terminados</h2>
-      <p class="section-intro">Las estrellas son mi puntaje sobre cinco. Los que no tienen, todavía no los puntué.</p>
+      <p class="section-intro">Las estrellas son mi puntaje sobre cinco. Los que no tienen, todavía no los puntué. Lo que estoy leyendo ahora está en <a href="/">la portada</a>.</p>
 
       <div class="shelves">
         <div>
           <div class="shelf">
-            <h3>Ciencia <small>2</small></h3>
+            <h3>Ciencia <small>3</small></h3>
             <ul>
+              <li><b>Pale Blue Dot</b><span class="author">Carl Sagan</span><span class="stars" aria-label="5 de 5">★★★★★</span></li>
               <li><b>La levedad de las libélulas</b><span class="author">Carlos López-Otín</span><span class="stars" aria-label="5 de 5">★★★★★</span></li>
-              <li><b>El libro que tu cerebro no quiere leer</b><span class="author">David del Rosario</span><span class="stars" aria-label="5 de 5">★★★★★</span></li>
+              <li><b>El libro que tu cerebro no quiere leer</b><span class="author">David del Rosario</span><span class="stars" aria-label="4 de 5">★★★★</span></li>
             </ul>
           </div>
 
@@ -120,10 +103,11 @@
           </div>
 
           <div class="shelf">
-            <h3>Tecnología <small>2</small></h3>
+            <h3>Tecnología <small>3</small></h3>
             <ul>
-              <li><b>Life 3.0</b><span class="author">Max Tegmark</span></li>
+              <li><b>Life 3.0</b><span class="author">Max Tegmark</span><span class="stars" aria-label="5 de 5">★★★★★</span></li>
               <li><b>The Phoenix Project</b><span class="author">Gene Kim, Kevin Behr y George Spafford</span></li>
+              <li><b>Vida Inteligente</b><span class="author">Pablo Vázquez</span><span class="stars" aria-label="4 de 5">★★★★</span></li>
             </ul>
           </div>
 
@@ -148,12 +132,11 @@
           </div>
 
           <div class="shelf">
-            <h3>Salud <small>4</small></h3>
+            <h3>Salud <small>3</small></h3>
             <ul>
               <li><b>El plan revolucionario</b><span class="author">Marcos Vázquez</span><span class="stars" aria-label="5 de 5">★★★★★</span></li>
               <li><b>Desencadenado</b><span class="author">Marcos Vázquez</span><span class="stars" aria-label="5 de 5">★★★★★</span></li>
               <li><b>Salud salvaje</b><span class="author">Marcos Vázquez</span><span class="stars" aria-label="5 de 5">★★★★★</span></li>
-              <li><b>Vida Inteligente</b><span class="author">Pablo Vázquez</span></li>
             </ul>
           </div>
 
@@ -170,7 +153,7 @@
     </section>
 
     <footer class="site-footer">
-      <span>Actualizado el 8 de noviembre de 2026 · <a href="/">patriciocabrera.com</a></span>
+      <span>Actualizado en diciembre de 2026 · <a href="/">patriciocabrera.com</a></span>
       <span><em>Un punto azul pálido, visto de cerca.</em></span>
     </footer>
   </div>
