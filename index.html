@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Patricio Cabrera. Infraestructura, cloud e IA de día; ciencia, historia, filosofía y música el resto del tiempo. Un cuaderno abierto.">
-  <meta name="theme-color" content="#f3f2ec">
+  <meta name="theme-color" content="#f3f2ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1320" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:url" content="https://patriciocabrera.com/">
@@ -39,7 +40,6 @@
 
     .bio { max-width: 620px; margin: 26px 0 0; color: var(--ink-2); }
 
-    .hero .pale-dot { top: 16%; right: 22%; }
 
     .now-list { margin: 0; padding: 0; list-style: none; }
     .now-list li { padding: 13px 0; border-top: 1px solid var(--line); }
@@ -71,11 +71,14 @@
 
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; align-items: start; padding: 56px 0 52px; }
-      .hero .pale-dot { top: 28px; right: 12%; }
     }
   </style>
 </head>
-<body>
+<body class="home">
+  <div class="scene" aria-hidden="true">
+    <div class="scene-sky"></div>
+    <div class="light-beam"></div>
+  </div>
   <div class="beam">
     <div class="shell">
       <header class="site-header">
@@ -84,13 +87,12 @@
           <a href="/notas/">Notas</a>
           <a href="/ciencia/">Ciencia</a>
           <a href="/biblioteca/">Biblioteca</a>
-          <a class="optional" href="#manuales">Manuales</a>
+          <a class="optional" href="#aprendizaje">Aprendizaje</a>
           <a class="optional" href="https://github.com/PatricioCabrera" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
       </header>
 
       <div class="hero">
-        <span class="pale-dot" aria-hidden="true"></span>
         <div>
           <p class="eyebrow">San Fernando, Buenos Aires</p>
           <blockquote class="quote">
@@ -118,7 +120,7 @@
             <li><small>Leyendo</small><span><a href="/ciencia/#devops-handbook">The DevOps Handbook</a>, lo que me queda</span></li>
             <li><small>Lo próximo</small><span><a href="/ciencia/#behave">Behave</a>, de Robert Sapolsky</span></li>
             <li><small>Recién terminado</small><span><a href="/ciencia/#pale-blue-dot">Pale Blue Dot</a>, de Carl Sagan</span></li>
-            <li><small>Estudiando</small><span><a href="/ciencia/#linear-algebra">Álgebra lineal</a>, con 3Blue1Brown</span></li>
+            <li><small>Estudiando</small><span><a href="/ciencia/#linear-algebra">Álgebra lineal</a>, con 3Blue1Brown, y AWS Solutions Architect, con Adrian Cantrill</span></li>
             <li><small>Construyendo</small><span><a href="https://github.com/PatricioCabrera/CloudLaunchpad" target="_blank" rel="noreferrer">CloudLaunchpad</a>, una plataforma AWS desde cero</span></li>
             <li><small>En el trabajo</small><span>IA escalable con ingeniería de plataforma y DevOps</span></li>
           </ul>
@@ -128,10 +130,192 @@
     </div>
   </div>
 
+  <section class="voyage space" aria-label="De la foto de la Voyager a la Tierra">
+    <div class="voyage-stage">
+      <div class="voyage-sky" aria-hidden="true"></div>
+      <div class="light-beam voyage-beam" aria-hidden="true"></div>
+      <div class="earth" aria-hidden="true"><div class="earth-surface"></div></div>
+      <p class="voyage-caption">Eso es aquí. Eso es nuestro hogar.<span>Carl Sagan, sobre esta foto: la Tierra vista por la Voyager 1 el 14 de febrero de 1990, a 6.000 millones de kilómetros</span></p>
+      <p class="voyage-hint" aria-hidden="true">Seguí bajando</p>
+      <h2 class="voyage-title" id="world-title">Mientras tanto,<br>en este punto azul</h2>
+    </div>
+  </section>
+
+  <section class="world space" aria-labelledby="world-title">
+    <div class="shell">
+      <p class="world-intro">Lo que pasó en el mundo desde 1999, el año en que nací: espacio, ciencia, tecnología y un poco de historia.</p>
+      <ol class="timeline-world">
+          <li class="ev" data-k="inicio">
+            <time datetime="1999">1999</time>
+            <span class="ev-kind">Comienzo</span>
+            <h3>Llego a este punto azul</h3>
+            <p>Acá empieza la línea. Todo lo que sigue pasó mientras crecía.</p>
+          </li>
+          <li class="ev" data-k="tecnologia">
+            <time datetime="1999-12-02">1999</time>
+            <span class="ev-kind">Tecnología</span>
+            <h3>El 3D en la cima</h3>
+            <p>Sale Quake III Arena y, meses antes, la GeForce 256, presentada como la primera GPU. El mismo tipo de chip que dos décadas después entrena a la IA.</p>
+          </li>
+          <li class="ev" data-k="tecnologia">
+            <time datetime="2000-03-10">2000</time>
+            <span class="ev-kind">Tecnología</span>
+            <h3>Explota la burbuja puntocom</h3>
+            <p>Después del boom de internet, el Nasdaq toca su máximo y se desploma. De las que sobreviven, algunas se vuelven gigantes: Amazon, eBay, Google.</p>
+            <span class="ev-age">Tenía 1 año</span>
+          </li>
+          <li class="ev" data-k="espacio">
+            <time datetime="2000-11-02">2000</time>
+            <span class="ev-kind">Espacio</span>
+            <h3>Siempre hay alguien allá arriba</h3>
+            <p>Llega la primera tripulación a la Estación Espacial Internacional. Desde ese día, nunca dejó de haber personas en el espacio.</p>
+            <span class="ev-age">Tenía 1 año</span>
+          </li>
+          <li class="ev" data-k="tecnologia">
+            <time datetime="2001-01-15">2001</time>
+            <span class="ev-kind">Tecnología</span>
+            <h3>Nace Wikipedia</h3>
+            <p>Una enciclopedia que escribe cualquiera y que cualquiera puede leer gratis.</p>
+            <span class="ev-age">Tenía 1 año</span>
+          </li>
+          <li class="ev" data-k="argentina">
+            <time datetime="2001-12-19">2001</time>
+            <span class="ev-kind">Argentina</span>
+            <h3>La crisis de 2001</h3>
+            <p>Corralito, cacerolazos y cinco presidentes en una semana y media.</p>
+            <span class="ev-age">Tenía 2 años</span>
+          </li>
+          <li class="ev" data-k="tecnologia">
+            <time datetime="2002">2002</time>
+            <span class="ev-kind">Tecnología</span>
+            <h3>El mandato de Bezos</h3>
+            <p>Jeff Bezos ordena que todos los equipos de Amazon se comuniquen solo a través de APIs, o quedan afuera. De ahí sale, en 2006, AWS.</p>
+          </li>
+          <li class="ev" data-k="ciencia">
+            <time datetime="2003-04-14">2003</time>
+            <span class="ev-kind">Ciencia</span>
+            <h3>Se lee el genoma humano</h3>
+            <p>Termina el Proyecto Genoma Humano: las instrucciones que nos arman, letra por letra.</p>
+            <span class="ev-age">Tenía 4 años</span>
+          </li>
+          <li class="ev" data-k="espacio">
+            <time datetime="2006-08-24">2006</time>
+            <span class="ev-kind">Espacio</span>
+            <h3>Plutón deja de ser planeta</h3>
+            <p>La Unión Astronómica Internacional lo pasa a planeta enano. El sistema solar queda con ocho.</p>
+            <span class="ev-age">Tenía 7 años</span>
+          </li>
+          <li class="ev" data-k="tecnologia">
+            <time datetime="2007-01-09">2007</time>
+            <span class="ev-kind">Tecnología</span>
+            <h3>Internet entra en el bolsillo</h3>
+            <p>Se presenta el iPhone y, con él, la idea de llevar una computadora conectada a todas partes.</p>
+            <span class="ev-age">Tenía 7 años</span>
+          </li>
+          <li class="ev" data-k="mundo">
+            <time datetime="2008-09-15">2008</time>
+            <span class="ev-kind">Mundo</span>
+            <h3>Quiebra Lehman Brothers</h3>
+            <p>Estalla la crisis financiera global.</p>
+            <span class="ev-age">Tenía 9 años</span>
+          </li>
+          <li class="ev" data-k="tecnologia">
+            <time datetime="2012-01-19">2012</time>
+            <span class="ev-kind">Tecnología</span>
+            <h3>Cae Megaupload</h3>
+            <p>El FBI cierra el sitio de descargas más grande de internet. Ese día, navegando, me encontré con su cartel en la pantalla.</p>
+            <span class="ev-age">Tenía 12 años</span>
+          </li>
+          <li class="ev" data-k="ciencia">
+            <time datetime="2012-07-04">2012</time>
+            <span class="ev-kind">Ciencia</span>
+            <h3>Aparece el bosón de Higgs</h3>
+            <p>El CERN confirma la partícula que faltaba en el modelo estándar, predicha casi cincuenta años antes.</p>
+            <span class="ev-age">Tenía 13 años</span>
+          </li>
+          <li class="ev" data-k="espacio">
+            <time datetime="2012-08-25">2012</time>
+            <span class="ev-kind">Espacio</span>
+            <h3>La Voyager 1 sale al espacio interestelar</h3>
+            <p>La misma nave de la foto se convierte en el primer objeto humano en dejar atrás la burbuja del Sol.</p>
+            <span class="ev-age">Tenía 13 años</span>
+          </li>
+          <li class="ev" data-k="ciencia">
+            <time datetime="2015-09-14">2015</time>
+            <span class="ev-kind">Ciencia</span>
+            <h3>Se escuchan las ondas gravitacionales</h3>
+            <p>LIGO detecta el choque de dos agujeros negros, cien años después de que Einstein lo predijera.</p>
+            <span class="ev-age">Tenía 16 años</span>
+          </li>
+          <li class="ev" data-k="ia">
+            <time datetime="2016-03-15">2016</time>
+            <span class="ev-kind">IA</span>
+            <h3>AlphaGo le gana a Lee Sedol</h3>
+            <p>Una IA vence a uno de los mejores jugadores de go del mundo, con jugadas que nadie había visto.</p>
+            <span class="ev-age">Tenía 17 años</span>
+          </li>
+          <li class="ev" data-k="ia">
+            <time datetime="2017-06-12">2017</time>
+            <span class="ev-kind">IA</span>
+            <h3>Attention Is All You Need</h3>
+            <p>Un paper de Google presenta el transformer, la arquitectura detrás de los modelos de lenguaje actuales.</p>
+            <span class="ev-age">Tenía 18 años</span>
+          </li>
+          <li class="ev" data-k="espacio">
+            <time datetime="2019-04-10">2019</time>
+            <span class="ev-kind">Espacio</span>
+            <h3>La primera foto de un agujero negro</h3>
+            <p>El Event Horizon Telescope muestra la sombra de M87*, a 55 millones de años luz.</p>
+            <span class="ev-age">Tenía 20 años</span>
+          </li>
+          <li class="ev" data-k="mundo">
+            <time datetime="2020-03-11">2020</time>
+            <span class="ev-kind">Mundo</span>
+            <h3>Pandemia</h3>
+            <p>La OMS declara la pandemia de COVID-19. El mundo entero se queda en casa.</p>
+            <span class="ev-age">Tenía 21 años</span>
+          </li>
+          <li class="ev" data-k="espacio">
+            <time datetime="2021-12-25">2021</time>
+            <span class="ev-kind">Espacio</span>
+            <h3>Despega el James Webb</h3>
+            <p>El telescopio más grande enviado al espacio, para ver las primeras galaxias.</p>
+            <span class="ev-age">Tenía 22 años</span>
+          </li>
+          <li class="ev" data-k="ia">
+            <time datetime="2022-11-30">2022</time>
+            <span class="ev-kind">IA</span>
+            <h3>Sale ChatGPT</h3>
+            <p>La IA conversacional llega a cualquiera con un navegador.</p>
+            <span class="ev-age">Tenía 23 años</span>
+          </li>
+          <li class="ev" data-k="argentina">
+            <time datetime="2022-12-18">2022</time>
+            <span class="ev-kind">Argentina</span>
+            <h3>Argentina campeona del mundo</h3>
+            <p>La tercera estrella, en Qatar.</p>
+            <span class="ev-age">Tenía 23 años</span>
+          </li>
+          <li class="ev" data-k="ia">
+            <time datetime="2024-10-08">2024</time>
+            <span class="ev-kind">IA</span>
+            <h3>El Nobel para las redes neuronales</h3>
+            <p>Hopfield y Hinton ganan el de Física; al día siguiente, AlphaFold gana el de Química.</p>
+            <span class="ev-age">Tenía 25 años</span>
+          </li>
+          <li class="ev ev-now" data-k="inicio">
+            <time datetime="2026-12">Hoy</time>
+            <h3>Y la línea sigue</h3>
+          </li>
+      </ol>
+      <p class="world-credit">La Tierra se dibuja con mapas de la NASA (dominio público) y nubes de <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">Solar System Scope</a> (CC BY 4.0).</p>
+    </div>
+  </section>
+
   <div class="shell">
-    <section class="section" id="manuales" aria-labelledby="learn-title">
-      <h2 id="learn-title">Lo que aprendo, en voz alta</h2>
-      <p class="section-intro">No escribo para enseñar, escribo para entender. Si de paso le sirve a alguien, mejor. Todo está en español y es libre de usar.</p>
+    <section class="section" id="aprendizaje" aria-labelledby="learn-title">
+      <h2 id="learn-title">Mi aprendizaje</h2>
+      <p class="section-intro">No escribo para enseñar, escribo para entender. Si de paso le sirve a alguien, mejor. Lo que escribo yo está en español y es libre de usar.</p>
       <div class="grid">
         <a class="card tile" href="/ciencia/">
           <span class="label">Ciencia · aprender en público</span>
@@ -145,11 +329,11 @@
           <span class="desc">Modelos, harness, MCP, contexto, identidad, observabilidad y despliegue de agentes en una empresa de verdad.</span>
           <span class="go">Leer el manual →</span>
         </a>
-        <a class="card tile" href="/manual-gcp/">
-          <span class="label">Manual</span>
-          <h3>GCP para gente de AWS</h3>
-          <span class="desc">Google Cloud explicado desde lo que ya sabés de AWS: las equivalencias, y dónde dejan de serlo.</span>
-          <span class="go">Leer el manual →</span>
+        <a class="card tile" href="https://learn.cantrill.io" target="_blank" rel="noreferrer">
+          <span class="label">Certificación · en curso</span>
+          <h3>AWS Solutions Architect</h3>
+          <span class="desc">La certificación Associate con el curso de Adrian Cantrill, a mi ritmo: cuando logro desprenderme de los libros y del trabajo.</span>
+          <span class="go">Ver el curso →</span>
         </a>
       </div>
     </section>
@@ -224,5 +408,56 @@
       <span><em>Un punto azul pálido, visto de cerca.</em></span>
     </footer>
   </div>
+  <script>
+    (() => {
+      document.documentElement.classList.add("js");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      // Línea de tiempo: cada evento aparece al entrar en pantalla.
+      const events = document.querySelectorAll(".ev");
+      if ("IntersectionObserver" in window && !reduce.matches) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        }, { rootMargin: "0px 0px -12% 0px" });
+        events.forEach((el) => io.observe(el));
+      } else {
+        events.forEach((el) => el.classList.add("in"));
+      }
+
+      // Zoom: del punto de la Voyager a la Tierra entera.
+      const voyage = document.querySelector(".voyage");
+      const earth = voyage.querySelector(".earth");
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+      let queued = false;
+
+      function frame() {
+        queued = false;
+        const r = voyage.getBoundingClientRect();
+        const travel = r.height - window.innerHeight;
+        const p = reduce.matches ? 1 : clamp(-r.top / travel);
+        const start = 9 / earth.offsetWidth;            // ~9 px: un punto
+        const z = smooth(0.1, 0.82, p);
+        const scale = start * Math.pow(1 / start, z);    // zoom exponencial: se siente constante
+        const v = document.documentElement.style;
+        v.setProperty("--scale", scale.toFixed(5));
+        v.setProperty("--caption", (1 - smooth(0.04, 0.2, p)).toFixed(3));
+        v.setProperty("--hint", (1 - smooth(0, 0.08, p)).toFixed(3));
+        v.setProperty("--beam-o", (1 - smooth(0.35, 0.8, p)).toFixed(3));
+        v.setProperty("--sky-s", (1 + z * 0.6).toFixed(4));
+        v.setProperty("--title", smooth(0.82, 0.96, p).toFixed(3));
+        v.setProperty("--ty", (smooth(0.6, 0.95, p) * window.innerHeight * 0.09).toFixed(1) + "px");
+        v.setProperty("--center", smooth(0.12, 0.7, p).toFixed(4));
+        v.setProperty("--scene-o", r.bottom > 0 ? "1" : "0");
+      }
+
+      const request = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+      window.addEventListener("scroll", request, { passive: true });
+      window.addEventListener("resize", request);
+      reduce.addEventListener?.("change", request);
+      frame();
+    })();
+  </script>
+  <script src="/assets/earth.js" defer></script>
 </body>
 </html>
