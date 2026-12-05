@@ -3,23 +3,24 @@
 
 :root {
   color-scheme: light;
-  --paper: #f3f2ec;
-  --paper-2: #fafaf6;
+  /* Modo día: el mismo cielo, visto desde abajo. Al bajar se sube por la atmósfera hasta el espacio. */
+  --paper: #edf1f5;
+  --paper-2: #f8fafc;
   --ink: #1b2433;
   --ink-2: #364254;
-  --muted: #5f6b78;
-  --line: #d9dbd6;
+  --muted: #5b6878;
+  --line: #d5dce4;
   --blue: #4f7ea8;
   --blue-ink: #3b6890;
   --blue-soft: rgb(79 126 168 / 12%);
-  --sun: #e3b55b;
-  --sun-ink: #9a6d1c;
-  --sun-soft: rgb(227 181 91 / 16%);
+  --sun: #d9a94f;
+  --sun-ink: #8f6418;
+  --sun-soft: rgb(217 169 79 / 14%);
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --sky: none;
-  --page: #f3f2ec;
-  --beam: linear-gradient(90deg, transparent, rgb(227 181 91 / 14%) 30%, rgb(227 181 91 / 24%) 50%, rgb(227 181 91 / 14%) 70%, transparent);
-  --beam-blur: 0px;
+  --sky: radial-gradient(110% 70% at 80% -10%, rgb(255 255 255 / 85%), transparent 62%);
+  --page: #edf1f5;
+  --beam: linear-gradient(90deg, transparent, rgb(140 178 222 / 10%) 26%, rgb(214 230 248 / 34%) 42%, rgb(255 255 255 / 62%) 50%, rgb(214 230 248 / 34%) 58%, rgb(140 178 222 / 10%) 74%, transparent);
+  --beam-blur: 6px;
   --beam-blend: normal;
   --rays: none;
   --rays-opacity: 0;
@@ -341,15 +342,29 @@ body::after {
 
 .voyage { position: relative; height: 320vh; }
 
-/* Del papel al espacio: un fundido en vez de un corte */
+/* Del cielo al espacio (modo día): al final de la portada el cielo se oscurece
+   como al subir por la atmósfera, y el viaje arranca ya en el negro del espacio. */
+@media (prefers-color-scheme: light) {
+  .home > .beam {
+    padding-bottom: 64vh;
+    background: linear-gradient(to bottom,
+      transparent calc(100% - 64vh),
+      #dbe5ef calc(100% - 50vh),
+      #aec5de calc(100% - 37vh),
+      #6f8db4 calc(100% - 24vh),
+      #34476b calc(100% - 11vh),
+      #141c2d 100%);
+  }
+}
+
 .voyage::before {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   z-index: 2;
-  height: 40vh;
-  background: linear-gradient(var(--page), transparent);
+  height: 24vh;
+  background: linear-gradient(#141c2d, transparent);
   content: "";
   pointer-events: none;
 }
